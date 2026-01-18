@@ -1,7 +1,7 @@
 # Laravel Pure Alert
 
 [![Latest Version](https://img.shields.io/github/v/release/Vanni7544/laravel-pure-alert)](https://github.com/Vanni7544/laravel-pure-alert/releases)
-[![License](https://img.shields.io/github/license/Vanni7544/laravel-pure-alert)](LICENSE)
+![License](https://img.shields.io/badge/license-commercial-red)
 [![Laravel](https://img.shields.io/badge/Laravel-10%2B-red)](https://laravel.com)
 
 Modali eleganti in stile SweetAlert per Laravel — con supporto **Tailwind o Bootstrap**, **tema Chiaro / Scuro / Automatico** e una **API Blade semplice e pulita**.
