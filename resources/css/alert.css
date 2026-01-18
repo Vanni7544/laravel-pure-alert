@@ -1,0 +1,187 @@
+/* =========================================================
+   Laravel Pure Alert — Design System
+   Elegant SweetAlert-like UI (Light + Dark)
+========================================================= */
+
+/* ---------- Base Theme Variables ---------- */
+
+:root {
+    --alert-radius: 16px;
+    --alert-shadow: 0 25px 40px rgba(0,0,0,.25);
+    --alert-overlay: rgba(0,0,0,.55);
+    --alert-duration: .25s;
+
+    --alert-font: system-ui, -apple-system, BlinkMacSystemFont,
+                  Segoe UI, Roboto, Ubuntu, Cantarell,
+                  Noto Sans, Arial, sans-serif;
+
+    /* LIGHT MODE DEFAULT */
+    --alert-bg: #ffffff;
+    --alert-text: #111827;
+    --alert-subtle: #6b7280;
+    --alert-border: #e5e7eb;
+
+    --alert-success: #22c55e;
+    --alert-warning: #facc15;
+    --alert-danger:  #ef4444;
+    --alert-info:    #3b82f6;
+}
+
+/* ---------- Auto Dark Mode (SYSTEM) ---------- */
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --alert-bg: #0f172a;
+        --alert-text: #e5e7eb;
+        --alert-subtle: #9ca3af;
+        --alert-border: #1f2937;
+
+        --alert-overlay: rgba(0,0,0,.75);
+
+        --alert-shadow: 0 40px 60px rgba(0,0,0,.45);
+    }
+}
+
+/* ---------- Forced Modes (FROM CONFIG) ----------
+   These ALWAYS WIN over system mode.
+-------------------------------------------------- */
+
+html[data-alert-mode='dark'],
+html[data-alert-mode='dark'] :root {
+    --alert-bg: #0f172a;
+    --alert-text: #e5e7eb;
+    --alert-subtle: #9ca3af;
+    --alert-border: #1f2937;
+    --alert-overlay: rgba(0,0,0,.75);
+    --alert-shadow: 0 40px 60px rgba(0,0,0,.45);
+}
+
+html[data-alert-mode='light'],
+html[data-alert-mode='light'] :root {
+    --alert-bg: #ffffff;
+    --alert-text: #111827;
+    --alert-subtle: #6b7280;
+    --alert-border: #e5e7eb;
+    --alert-overlay: rgba(0,0,0,.55);
+}
+
+/* ---------- Overlay ---------- */
+
+.alert-overlay {
+    position: fixed;
+    inset: 0;
+    background: var(--alert-overlay);
+    display: grid;
+    place-items: center;
+    z-index: 9999;
+    animation: fadeIn var(--alert-duration) ease forwards;
+}
+
+/* ---------- Modal ---------- */
+
+.alert-modal {
+    background: var(--alert-bg);
+    color: var(--alert-text);
+    border-radius: var(--alert-radius);
+    padding: 28px 26px 22px;
+    box-shadow: var(--alert-shadow);
+    border: 1px solid var(--alert-border);
+    width: 100%;
+    max-width: 460px;
+    text-align: center;
+    font-family: var(--alert-font);
+    transform: scale(.92) translateY(10px);
+    opacity: 0;
+    animation: popIn var(--alert-duration) ease forwards;
+}
+
+/* ---------- Icon ---------- */
+
+.alert-icon {
+    width: 54px;
+    height: 54px;
+    border-radius: 999px;
+    margin: 0 auto 14px;
+
+    display: grid;
+    place-items: center;
+    font-size: 28px;
+    font-weight: 700;
+    color: white;
+}
+
+/* colors */
+.alert-success .alert-icon { background: var(--alert-success); }
+.alert-warning .alert-icon { background: var(--alert-warning); }
+.alert-danger  .alert-icon { background: var(--alert-danger); }
+.alert-info    .alert-icon { background: var(--alert-info); }
+
+/* ---------- Title ---------- */
+
+.alert-title {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+/* ---------- Message ---------- */
+
+.alert-message {
+    font-size: 15px;
+    color: var(--alert-subtle);
+    margin-bottom: 18px;
+}
+
+/* ---------- Buttons ---------- */
+
+.alert-actions {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.alert-button {
+    border-radius: 10px;
+    padding: 10px 16px;
+    min-width: 100px;
+    border: none;
+    font-size: 14px;
+    cursor: pointer;
+    transition: .15s ease;
+}
+
+.alert-button-primary {
+    background: var(--alert-info);
+    color: white;
+}
+
+.alert-button-primary:hover {
+    filter: brightness(1.08);
+}
+
+.alert-button-danger {
+    background: var(--alert-danger);
+    color: white;
+}
+
+.alert-button-muted {
+    background: transparent;
+    color: var(--alert-subtle);
+    border: 1px solid var(--alert-border);
+}
+
+.alert-button-muted:hover {
+    background: rgba(0,0,0,.05);
+}
+
+/* ---------- Animations ---------- */
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+@keyframes popIn {
+    from { opacity: 0; transform: scale(.92) translateY(10px); }
+    to   { opacity: 1; transform: scale(1) translateY(0); }
+}

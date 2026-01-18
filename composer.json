@@ -1,0 +1,29 @@
+{
+  "name": "vanni/laravel-pure-alert",
+  "description": "SweetAlert-like Blade alerts for Laravel — Blade native, no JS dependencies.",
+  "type": "library",
+  "license": "proprietary",
+  "version": "1.0.0",
+
+  "autoload": {
+    "psr-4": {
+      "Vanni\\LaravelPureAlert\\": "src/"
+    },
+    "files": [
+        "src/helpers.php"
+    ]
+  },
+
+  "extra": {
+    "laravel": {
+      "providers": [
+        "Vanni\\LaravelPureAlert\\AlertServiceProvider"
+      ]
+    }
+  },
+
+  "require": {
+    "php": "^8.1",
+    "illuminate/support": "^10.0|^11.0|^12.0"
+  }
+}
